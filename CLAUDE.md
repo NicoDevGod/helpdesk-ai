@@ -21,7 +21,7 @@ Idioma de trabajo: español (documentación, commits, conversación). El código
 | `ingest/` | Carga y troceado de documentos |
 | `eval/` | Set dorado y escenarios de evaluación |
 | `web/` | Interfaz |
-| `corpus/guides/` | Guías G-01 a G-17 (borradores sin revisar) |
+| `corpus/guides/` | Guías G-01 a G-30 (borradores sin revisar) |
 | `corpus/manuals/` | Manuales públicos; cada uno registra URL de origen y licencia |
 | `docs/` | `scope.md` y `adr/` |
 
@@ -56,7 +56,7 @@ Plan completo (7 fases, 37 tickets, unas 170 h; ruta mínima fases 0 a 3, 92 h):
 Fase 0, cimientos:
 - [x] HD-0.1 alcance (`docs/scope.md`)
 - [x] HD-0.2 monorepo y CI
-- [ ] HD-0.3 corpus: 17 guías redactadas; faltan hasta 40 a 60 documentos (más guías propias y manuales públicos de fabricantes) y que Nicolas revise las guías
+- [ ] HD-0.3 corpus: 30 guías redactadas (25 en español, 5 en inglés); faltan de 10 a 30 documentos más, sobre todo manuales públicos de fabricantes, y que Nicolas revise las guías
 - [ ] HD-0.4 set dorado de 50 preguntas (20% en inglés) con respuesta esperada y fuente; sale del corpus ya reunido
 - [x] HD-0.5 ADR-001
 

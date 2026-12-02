@@ -14,7 +14,7 @@ def front_matter(path: Path) -> dict[str, str]:
 
 
 def test_there_are_guides():
-    assert len(GUIDES) >= 17
+    assert len(GUIDES) >= 30
 
 
 def test_every_guide_has_valid_front_matter():

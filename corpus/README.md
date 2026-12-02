@@ -39,3 +39,16 @@ Cada guía lleva un encabezado YAML con `id`, `titulo`, `idioma` (`es` o `en`), 
 | G-15 | No internet, layer by layer | en |
 | G-16 | Wi-Fi 2.4 vs 5 GHz | en |
 | G-17 | Reboot vs factory reset | en |
+| G-18 | TV por internet pixelada o con cortes | es |
+| G-19 | Telefonía por internet, sin tono o mal audio | es |
+| G-20 | Consolas y juegos en línea, lag y NAT | es |
+| G-21 | Cámaras IP y domótica que se desconectan | es |
+| G-22 | Seguridad básica del WiFi | es |
+| G-23 | Latencia, jitter y pérdida de paquetes | es |
+| G-24 | Cable de red, categorías y fallas | es |
+| G-25 | Olvidó la clave del router | es |
+| G-26 | IPv4, IPv6 y sitios que fallan | es |
+| G-27 | Preguntas frecuentes sobre la velocidad | es |
+| G-28 | Cuándo escalar un caso | es |
+| G-29 | Intermittent internet drops | en |
+| G-30 | How to write a good support ticket | en |
