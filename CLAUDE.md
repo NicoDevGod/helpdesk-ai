@@ -57,7 +57,7 @@ Fase 0, cimientos:
 - [x] HD-0.1 alcance (`docs/scope.md`)
 - [x] HD-0.2 monorepo y CI
 - [ ] HD-0.3 corpus: 30 guías redactadas (25 en español, 5 en inglés); faltan de 10 a 30 documentos más, sobre todo manuales públicos de fabricantes, y que Nicolas revise las guías
-- [ ] HD-0.4 set dorado de 50 preguntas (20% en inglés) con respuesta esperada y fuente; sale del corpus ya reunido
+- [x] HD-0.4 set dorado inicial: 50 preguntas en `eval/golden_set.jsonl` (10 en inglés), todas sin revisar (`reviewed: false`); escritas por Claude desde las guías, así que son más fáciles de lo real. Reabrir cuando entren los manuales de fabricantes
 - [x] HD-0.5 ADR-001
 
 Metas medibles propuestas, a confirmar con la primera medición de la fase 1: hit@4 de 85 % o más, fidelidad de 0,8 o más, escenarios de agente de 80 % o más, 0 escrituras sin confirmar, p95 menor de 8 s, costo menor de US$ 0,01 por consulta, memoria menor de 450 MB.
