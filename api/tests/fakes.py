@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from api.retrieval import InMemoryRetriever
+from api.retrieval import HybridRetriever, VectorRetriever
 from ingest.chunker import chunk_directory
 
 GUIDES = Path(__file__).resolve().parents[2] / "corpus" / "guides"
@@ -49,5 +49,6 @@ class BrokenLLM:
         raise RuntimeError("clave inválida: secreto-que-no-debe-salir")
 
 
-def real_retriever() -> InMemoryRetriever:
-    return InMemoryRetriever(chunk_directory(GUIDES), HashingEmbedder())
+def real_retriever(mode: str = "hybrid"):
+    retriever = HybridRetriever if mode == "hybrid" else VectorRetriever
+    return retriever(chunk_directory(GUIDES), HashingEmbedder())

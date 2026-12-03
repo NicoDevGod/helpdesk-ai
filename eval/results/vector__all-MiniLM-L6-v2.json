@@ -1,0 +1,146 @@
+{
+  "mode": "vector",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "chunks": 160,
+  "build_seconds": 9.7,
+  "mean_search_ms": 12.0,
+  "fragments": {
+    "n": 47,
+    "mrr": 0.8359430167940807,
+    "hit@4": 0.8723404255319149,
+    "recall@4": 0.7801418439716311,
+    "hit@6": 0.9361702127659575,
+    "recall@6": 0.851063829787234
+  },
+  "guides": {
+    "n": 47,
+    "mrr": 0.8538845905867183,
+    "hit@4": 0.9361702127659575,
+    "recall@4": 0.8865248226950354,
+    "hit@6": 0.9574468085106383,
+    "recall@6": 0.9042553191489362
+  },
+  "es": {
+    "n": 37,
+    "mrr": 0.7916032916032916,
+    "hit@4": 0.8378378378378378,
+    "recall@4": 0.7342342342342342,
+    "hit@6": 0.918918918918919,
+    "recall@6": 0.8243243243243243
+  },
+  "en": {
+    "n": 10,
+    "mrr": 1.0,
+    "hit@4": 1.0,
+    "recall@4": 0.95,
+    "hit@6": 1.0,
+    "recall@6": 0.95
+  },
+  "en_to_es_only": {
+    "n": 2,
+    "mrr": 1.0,
+    "hit@4": 1.0,
+    "recall@4": 1.0,
+    "hit@6": 1.0,
+    "recall@6": 1.0
+  },
+  "single": {
+    "n": 38,
+    "mrr": 0.8234032049821524,
+    "hit@4": 0.8421052631578947,
+    "recall@4": 0.8157894736842105,
+    "hit@6": 0.9210526315789473,
+    "recall@6": 0.881578947368421
+  },
+  "multi": {
+    "n": 8,
+    "mrr": 0.875,
+    "hit@4": 1.0,
+    "recall@4": 0.5833333333333334,
+    "hit@6": 1.0,
+    "recall@6": 0.6875
+  },
+  "best_similarity_answerable": 0.698,
+  "best_similarity_no_answer": 0.654,
+  "misses": [
+    {
+      "id": "Q-14",
+      "question": "¿Cómo tengo que medir la velocidad para que el resultado sirva?",
+      "expected": [
+        "G-11"
+      ],
+      "got": [
+        "G-13",
+        "G-27",
+        "G-01",
+        "G-23"
+      ]
+    },
+    {
+      "id": "Q-15",
+      "question": "¿Qué comando dejo corriendo para ver cuándo se cae la conexión?",
+      "expected": [
+        "G-12",
+        "G-06"
+      ],
+      "got": [
+        "G-13",
+        "G-28",
+        "G-01",
+        "G-03"
+      ]
+    },
+    {
+      "id": "Q-16",
+      "question": "Un cliente tiene cortes cada pocas horas, ¿qué le pregunto para entender el problema?",
+      "expected": [
+        "G-06"
+      ],
+      "got": [
+        "G-27",
+        "G-28",
+        "G-13",
+        "G-27"
+      ]
+    },
+    {
+      "id": "Q-17",
+      "question": "El router del cliente se reinicia solo, ¿qué puede ser?",
+      "expected": [
+        "G-06"
+      ],
+      "got": [
+        "G-08",
+        "G-25",
+        "G-02",
+        "G-25"
+      ]
+    },
+    {
+      "id": "Q-26",
+      "question": "Algunos sitios cargan muy lento pero otros van bien y el DNS está correcto, ¿qué puede ser?",
+      "expected": [
+        "G-26"
+      ],
+      "got": [
+        "G-07",
+        "G-07",
+        "G-07",
+        "G-07"
+      ]
+    },
+    {
+      "id": "Q-32",
+      "question": "El ONT tiene PON estable pero la luz WAN apagada, ¿qué me dice eso?",
+      "expected": [
+        "G-02"
+      ],
+      "got": [
+        "G-03",
+        "G-03",
+        "G-03",
+        "G-03"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "mode": "keyword",
+  "model": null,
+  "chunks": 160,
+  "build_seconds": 0.3,
+  "mean_search_ms": 0.6,
+  "fragments": {
+    "n": 47,
+    "mrr": 0.9156028368794328,
+    "hit@4": 0.9787234042553191,
+    "recall@4": 0.9113475177304964,
+    "hit@6": 1.0,
+    "recall@6": 0.9361702127659572
+  },
+  "guides": {
+    "n": 47,
+    "mrr": 0.923758865248227,
+    "hit@4": 1.0,
+    "recall@4": 0.9539007092198583,
+    "hit@6": 1.0,
+    "recall@6": 0.9680851063829787
+  },
+  "es": {
+    "n": 37,
+    "mrr": 0.9108108108108108,
+    "hit@4": 0.972972972972973,
+    "recall@4": 0.8873873873873872,
+    "hit@6": 1.0,
+    "recall@6": 0.9189189189189187
+  },
+  "en": {
+    "n": 10,
+    "mrr": 0.9333333333333333,
+    "hit@4": 1.0,
+    "recall@4": 1.0,
+    "hit@6": 1.0,
+    "recall@6": 1.0
+  },
+  "en_to_es_only": {
+    "n": 2,
+    "mrr": 0.6666666666666666,
+    "hit@4": 1.0,
+    "recall@4": 1.0,
+    "hit@6": 1.0,
+    "recall@6": 1.0
+  },
+  "single": {
+    "n": 38,
+    "mrr": 0.9364035087719299,
+    "hit@4": 1.0,
+    "recall@4": 1.0,
+    "hit@6": 1.0,
+    "recall@6": 1.0
+  },
+  "multi": {
+    "n": 8,
+    "mrr": 0.80625,
+    "hit@4": 0.875,
+    "recall@4": 0.4791666666666667,
+    "hit@6": 1.0,
+    "recall@6": 0.6250000000000001
+  },
+  "best_similarity_answerable": 0.0,
+  "best_similarity_no_answer": 0.0,
+  "misses": [
+    {
+      "id": "Q-34",
+      "question": "Un cliente tiene WiFi lento en el segundo piso, ¿cómo diagnostico y qué le propongo?",
+      "expected": [
+        "G-04",
+        "G-14",
+        "G-11"
+      ],
+      "got": [
+        "G-13",
+        "G-27",
+        "G-27",
+        "G-26"
+      ]
+    }
+  ]
+}

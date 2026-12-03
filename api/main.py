@@ -9,7 +9,7 @@ from fastapi.responses import StreamingResponse
 from api.config import Settings
 from api.llm import LLM, GroqLLM
 from api.rag import answer_events
-from api.retrieval import FastEmbedEmbedder, InMemoryRetriever, Retriever
+from api.retrieval import FastEmbedEmbedder, HybridRetriever, Retriever, VectorRetriever
 from api.schemas import AskRequest
 from ingest.chunker import chunk_directory
 
@@ -23,7 +23,8 @@ def build_defaults(settings: Settings) -> tuple[Retriever, LLM | None]:
         settings.embed_threads,
         settings.cache_dir,
     )
-    retriever = InMemoryRetriever(chunk_directory(settings.guides_dir), embedder)
+    kind = HybridRetriever if settings.retrieval_mode == "hybrid" else VectorRetriever
+    retriever = kind(chunk_directory(settings.guides_dir), embedder)
     llm = GroqLLM(settings.groq_api_key, settings.groq_model) if settings.groq_api_key else None
     return retriever, llm
 
@@ -60,6 +61,7 @@ def create_app(
             "status": "ok",
             "chunks": app.state.retriever.size,
             "mode": mode(app),
+            "retrieval": settings.retrieval_mode,
             "embedding_model": settings.embedding_model,
         }
 

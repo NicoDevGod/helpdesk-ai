@@ -53,7 +53,23 @@ Trocea las 30 guías (`ingest/chunker.py`), calcula embeddings con FastEmbed y m
 
 La memoria es el proceso de Python completo en Windows (local), con los 160 fragmentos ya embebidos. El multilingüe **no cabe en los 512 MB de Render**, por eso no es el elegido aunque puntúe algo más; ver [ADR-002](../docs/adr/ADR-002-embeddings.md).
 
-Cómo leerlo, con cuidado:
+Esa tabla compara modelos y usa la vista **por guías distintas**, que es generosa. La vista fiel a lo que recibe el LLM es **por fragmentos**, y es la que se usa de aquí en adelante.
+
+## Búsqueda híbrida (HD-1.4), vista por fragmentos
+
+```bash
+.venv/Scripts/python -m eval.retrieval_eval --mode hybrid   # o vector, keyword
+```
+
+| Modo | hit@4 | hit@6 | MRR | español hit@4 | ms por consulta |
+|---|---|---|---|---|---|
+| Vectores (MiniLM-L6) | 0,87 | 0,94 | 0,84 | 0,84 | 12 |
+| Solo palabras clave (BM25) | 0,98 | 1,00 | 0,92 | 0,97 | 0,6 |
+| **Híbrido** | **0,98** | 0,98 | 0,93 | 0,97 | 13 |
+
+Decisión y salvedades en [ADR-003](../docs/adr/ADR-003-busqueda-hibrida.md). En resumen: el híbrido es la elección prudente, pero **no se puede probar que supere a BM25 solo con este set**, y BM25 está favorecido porque las preguntas comparten vocabulario con las guías.
+
+Cómo leer la tabla de modelos de arriba, con cuidado:
 
 - **La diferencia son 2 preguntas de 47.** Con tan pocas preguntas y un set tan fácil (ver límites arriba), no se puede afirmar que un modelo sea mejor en recuperación. Ambos superan la meta de 85 %, pero la meta se fijó antes de saber cuán fácil sería el set.
 - **Sí hay una diferencia útil en las preguntas sin respuesta:** con el modelo multilingüe, el mejor resultado para una pregunta que no está en el corpus puntúa más bajo (0,54) que para una que sí está (0,69); con MiniLM-L6 casi no se separan (0,65 contra 0,70). Eso permite, en principio, un umbral para decir "no tengo esa información". Son 3 preguntas sin respuesta: es una pista, no una prueba.

@@ -4,3 +4,4 @@ httpx==0.29.0
 pydantic==2.14.4
 numpy==2.2.6
 fastembed==0.7.3
+snowballstemmer==3.2.1

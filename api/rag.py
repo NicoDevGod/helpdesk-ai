@@ -5,6 +5,7 @@ from collections.abc import Iterator
 
 from api.llm import LLM
 from api.retrieval import Hit, Retriever
+from api.text import detect_language
 
 SYSTEM_PROMPT = (
     "You are HelpDesk AI, an assistant for support technicians at an internet provider. "
@@ -22,13 +23,6 @@ NO_INFO = {
 }
 
 GUIDE_REF = re.compile(r"\bG-\d{2}\b")
-SPANISH_HINT = re.compile(
-    r"[¿¡áéíóúñ]|\b(el|la|los|las|que|qué|cómo|como|por|para|un|una|es|mi)\b", re.I
-)
-
-
-def detect_language(text: str) -> str:
-    return "es" if SPANISH_HINT.search(text) else "en"
 
 
 def format_context(hits: list[Hit]) -> str:
@@ -47,7 +41,7 @@ def citation_payload(hits: list[Hit]) -> list[dict]:
             "guide": hit.chunk.guide_id,
             "title": hit.chunk.title,
             "section": hit.chunk.section,
-            "score": round(hit.score, 3),
+            "score": round(hit.similarity, 3),
             "snippet": hit.chunk.text[:240],
         }
         for hit in hits
@@ -78,7 +72,8 @@ def answer_events(
     hits = retriever.search(question, k)
     yield "citations", citation_payload(hits)
 
-    if not hits or hits[0].score < min_score:
+    # Refuse on cosine similarity, not on the fused rank score, which is not calibrated.
+    if not hits or max(hit.similarity for hit in hits) < min_score:
         message = NO_INFO[detect_language(question)]
         yield "token", message
         yield "done", {"answer": message, "cited": [], "mode": "refused"}

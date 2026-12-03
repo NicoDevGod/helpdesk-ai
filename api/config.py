@@ -15,6 +15,7 @@ class Settings:
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     # Small batches and one thread keep the embedding peak flat on Render's 512 MB
     # (lesson from the RAG chatbot, see docs/adr/ADR-001-stack-y-hosting.md).
+    retrieval_mode: str = "hybrid"  # "hybrid" (default) or "vector"
     embed_batch_size: int = 2
     embed_threads: int = 1
     cache_dir: Path = ROOT / ".cache" / "fastembed"
@@ -30,6 +31,7 @@ class Settings:
         defaults = cls()
         return cls(
             embedding_model=os.environ.get("EMBEDDING_MODEL", defaults.embedding_model),
+            retrieval_mode=os.environ.get("RETRIEVAL_MODE", defaults.retrieval_mode),
             top_k=int(os.environ.get("TOP_K", defaults.top_k)),
             min_score=float(os.environ.get("MIN_SCORE", defaults.min_score)),
             groq_api_key=os.environ.get("GROQ_API_KEY") or None,

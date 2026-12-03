@@ -3,9 +3,9 @@ from api.rag import (
     answer_events,
     build_messages,
     cited_guides,
-    detect_language,
 )
 from api.tests.fakes import BrokenLLM, ScriptedLLM, real_retriever
+from api.text import detect_language
 
 QUESTION = "El ONT tiene la luz LOS encendida, ¿qué hago?"
 
