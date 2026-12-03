@@ -46,14 +46,16 @@ Trocea las 30 guías (`ingest/chunker.py`), calcula embeddings con FastEmbed y m
 
 ## Resultados de recuperación (fase 1, 160 fragmentos, 47 preguntas con respuesta)
 
-| Modelo | Tamaño | hit@4 | hit@6 | MRR | Puntaje top-1 con respuesta / sin respuesta |
-|---|---|---|---|---|---|
-| all-MiniLM-L6-v2 (actual) | 0,09 GB | 0,94 | 0,96 | 0,85 | 0,70 / 0,65 |
-| paraphrase-multilingual-MiniLM-L12-v2 | 0,22 GB | 0,98 | 0,98 | 0,84 | 0,69 / 0,54 |
+| Modelo | En disco | Memoria al cargar | hit@4 | hit@6 | MRR | Puntaje top-1 con respuesta / sin respuesta |
+|---|---|---|---|---|---|---|
+| all-MiniLM-L6-v2 (el elegido) | 0,09 GB | 215 MB | 0,94 | 0,96 | 0,85 | 0,70 / 0,65 |
+| paraphrase-multilingual-MiniLM-L12-v2 | 0,22 GB | **698 MB** | 0,98 | 0,98 | 0,84 | 0,69 / 0,54 |
+
+La memoria es el proceso de Python completo en Windows (local), con los 160 fragmentos ya embebidos. El multilingüe **no cabe en los 512 MB de Render**, por eso no es el elegido aunque puntúe algo más; ver [ADR-002](../docs/adr/ADR-002-embeddings.md).
 
 Cómo leerlo, con cuidado:
 
 - **La diferencia son 2 preguntas de 47.** Con tan pocas preguntas y un set tan fácil (ver límites arriba), no se puede afirmar que un modelo sea mejor en recuperación. Ambos superan la meta de 85 %, pero la meta se fijó antes de saber cuán fácil sería el set.
 - **Sí hay una diferencia útil en las preguntas sin respuesta:** con el modelo multilingüe, el mejor resultado para una pregunta que no está en el corpus puntúa más bajo (0,54) que para una que sí está (0,69); con MiniLM-L6 casi no se separan (0,65 contra 0,70). Eso permite, en principio, un umbral para decir "no tengo esa información". Son 3 preguntas sin respuesta: es una pista, no una prueba.
 - **Fallo común (Q-17, el router que se reinicia solo):** ninguno encuentra G-06. La pregunta usa palabras distintas a la guía ("se reinicia solo" contra "fuente de poder", "temperatura"); es justo el tipo de caso que la búsqueda híbrida (HD-1.4) debería ayudar.
-- **No se probaron** los modelos de 0,64 GB o más: no caben en el plan gratuito de Render, y `bge-m3` no está disponible en la versión de FastEmbed usada.
+- **No se probaron** los modelos de 0,64 GB o más: por tamaño en disco no caben en el plan gratuito de Render, y `bge-m3` no está disponible en la versión de FastEmbed usada. Aviso: el tamaño en disco no predice la memoria (el de 0,22 GB ocupa 698 MB), así que descartar por tamaño es una aproximación.

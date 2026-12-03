@@ -14,6 +14,17 @@ Estado: **Fase 0, cimientos** (en curso).
 
 Empieza por [`docs/scope.md`](docs/scope.md). Decisiones: [ADR-001, stack y hosting](docs/adr/ADR-001-stack-y-hosting.md).
 
+## Probar la API en tu equipo
+
+No necesita base de datos. Sin `GROQ_API_KEY` responde en modo **extractivo** (muestra el fragmento más relevante con su cita); con la clave, genera la respuesta con Groq.
+
+```bash
+py -m pip install -r requirements.txt
+.venv/Scripts/python -m uvicorn api.main:app --port 8010
+```
+
+`GET /health` informa del modo y `POST /ask` recibe `{"question": "...", "history": [], "stream": true, "k": 4}`. Con `stream: true` responde eventos SSE (`citations`, `token`, `done`); con `false`, un JSON. La primera vez descarga el modelo de embeddings a `.cache/`.
+
 ## Desarrollo
 
 ```bash

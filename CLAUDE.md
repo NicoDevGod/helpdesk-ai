@@ -69,8 +69,9 @@ Fase 0, cimientos:
 
 Fase 1, RAG con medición (en curso; orden cambiado respecto al plan: medir antes de elegir):
 - [x] Troceo (`ingest/chunker.py`) y evaluador de recuperación (`eval/retrieval_eval.py`, `eval/metrics.py`): 160 fragmentos; MiniLM-L6 hit@4 0,94 y multilingüe L12 0,98, diferencia no significativa (47 preguntas, set fácil)
-- [x] HD-1.3 parcial: [ADR-002](docs/adr/ADR-002-embeddings.md) propone paraphrase-multilingual-MiniLM-L12-v2, provisional hasta medir memoria en Render y tener preguntas reales
-- [ ] HD-1.4 búsqueda híbrida con reranker (Q-17 falla en ambos modelos)
+- [x] HD-1.3 parcial: [ADR-002](docs/adr/ADR-002-embeddings.md) elige all-MiniLM-L6-v2 (215 MB). El multilingüe L12 puntúa algo más pero ocupa 698 MB cargado y no cabe en Render: error de la primera versión del ADR, corregido al medir
+- [ ] HD-1.4 búsqueda híbrida con reranker; ahora es necesaria para compensar el español de MiniLM-L6 (Q-17 falla en ambos modelos)
+- [x] API offline (`api/`): `/health` y `/ask` con streaming SSE y citas, búsqueda en memoria, Groq si hay `GROQ_API_KEY` y modo extractivo si no. Probada con dobles de prueba y con el modelo real; Groq real y Render sin probar
 - [ ] HD-1.2 Postgres con pgvector (Neon) e ingesta incremental por hash
 - [ ] HD-1.1 API FastAPI con `/ask`, streaming y citas
 - [ ] HD-1.5 reporte de calidad en CI y fidelidad con LLM como juez (necesita clave de Groq)
