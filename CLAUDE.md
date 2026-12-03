@@ -39,7 +39,14 @@ py -m venv .venv
 .venv/Scripts/pytest -q
 ```
 
-El CI (`.github/workflows/ci.yml`) corre exactamente esos tres pasos en cada push. Debe quedar en verde antes de dar un ticket por cerrado.
+Para medir la recuperación (descarga modelos a `.cache/`, no necesita claves):
+
+```bash
+.venv/Scripts/python -m pip install -r requirements-eval.txt
+.venv/Scripts/python -m eval.retrieval_eval --model sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+```
+
+El CI (`.github/workflows/ci.yml`) corre exactamente los tres pasos de ruff y pytest en cada push. Debe quedar en verde antes de dar un ticket por cerrado.
 
 ## Convenciones
 
@@ -59,6 +66,14 @@ Fase 0, cimientos:
 - [ ] HD-0.3 corpus: 30 guías redactadas (25 en español, 5 en inglés); faltan de 10 a 30 documentos más, sobre todo manuales públicos de fabricantes, y que Nicolas revise las guías
 - [x] HD-0.4 set dorado inicial: 50 preguntas en `eval/golden_set.jsonl` (10 en inglés), todas sin revisar (`reviewed: false`); escritas por Claude desde las guías, así que son más fáciles de lo real. Reabrir cuando entren los manuales de fabricantes
 - [x] HD-0.5 ADR-001
+
+Fase 1, RAG con medición (en curso; orden cambiado respecto al plan: medir antes de elegir):
+- [x] Troceo (`ingest/chunker.py`) y evaluador de recuperación (`eval/retrieval_eval.py`, `eval/metrics.py`): 160 fragmentos; MiniLM-L6 hit@4 0,94 y multilingüe L12 0,98, diferencia no significativa (47 preguntas, set fácil)
+- [x] HD-1.3 parcial: [ADR-002](docs/adr/ADR-002-embeddings.md) propone paraphrase-multilingual-MiniLM-L12-v2, provisional hasta medir memoria en Render y tener preguntas reales
+- [ ] HD-1.4 búsqueda híbrida con reranker (Q-17 falla en ambos modelos)
+- [ ] HD-1.2 Postgres con pgvector (Neon) e ingesta incremental por hash
+- [ ] HD-1.1 API FastAPI con `/ask`, streaming y citas
+- [ ] HD-1.5 reporte de calidad en CI y fidelidad con LLM como juez (necesita clave de Groq)
 
 Metas medibles propuestas, a confirmar con la primera medición de la fase 1: hit@4 de 85 % o más, fidelidad de 0,8 o más, escenarios de agente de 80 % o más, 0 escrituras sin confirmar, p95 menor de 8 s, costo menor de US$ 0,01 por consulta, memoria menor de 450 MB.
 
